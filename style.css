@@ -66,8 +66,10 @@ h1:focus, h2:focus { outline: none; }
 .when { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; font-family: var(--serif); font-weight: 700; letter-spacing: .04em; }
 .when span:nth-of-type(2) { font-size: 1.25em; font-weight: 900; }
 .when i { width: 4px; height: 4px; background: var(--muted); border-radius: 50%; flex: none; opacity: .6; }
-.intro .lead { margin: 0; color: #f4fbfa; text-shadow: 0 1px 8px rgba(8, 40, 56, .45); }
-.intro .fine { margin: 10px 0 0; color: #d3ebea; }
+.intro .lead { margin: 0; color: var(--night); }
+.intro .fine { margin: 10px 0 0; color: var(--muted); }
+.intro .btn { padding-inline: 20px; }
+.intro-bottom { background: rgba(247, 241, 228, .93); border-radius: 22px; padding: 18px 18px 14px; box-shadow: 0 10px 30px -18px rgba(8, 40, 56, .5); }
 .intro .actions { position: static; background: none; padding: 0; margin-top: 18px; }
 .js .intro .eyebrow, .js .intro .when, .js .intro .lead, .js .intro .actions, .js .intro .fine { opacity: 0; transform: translateY(10px); }
 .js .intro.in .eyebrow { opacity: 1; transform: none; transition: opacity .4s var(--ease); }
@@ -101,10 +103,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .btn:active { transform: scale(.97); }
 .btn.primary { background: var(--night); color: #f6ecd6; flex: 1; }
 .btn.primary:hover { background: var(--dusk); }
-.btn.primary.light { background: #f7f1e4; color: var(--night); flex: none; padding-inline: 32px; font-size: 1.1rem; }
-.btn.primary.light:hover { background: #fff; }
-.intro .btn.ghost { color: #f4fbfa; border-color: rgba(244, 251, 250, .7); background: rgba(8, 40, 56, .18); }
-.intro .btn.ghost:hover { border-color: #fff; }
+.btn.primary.light { background: var(--night); color: #f6f1e6; flex: none; padding-inline: 32px; font-size: 1.1rem; }
+.btn.primary.light:hover { background: var(--dusk); }
 .btn.primary span { display: inline-block; transition: transform .25s var(--ease); }
 .btn.primary:hover span { transform: translateX(-4px); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }

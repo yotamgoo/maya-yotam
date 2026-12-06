@@ -397,8 +397,19 @@
   $('editAgain').addEventListener('click', function () { show(2); });
   // לוז הסופ"ש: חלון נפרד מעל הטופס (נפתח מהפתיחה, מהסרגל העליון ומהסיום), נסגר ב-Esc, בכפתור או בלחיצה על הרקע
   var modal = $('schedModal'), modalFrom = null;
-  function openSched() {
+  var panes = { where: ['tabWhere', 'paneWhere', 'איפה ומתי'], faq: ['tabFaq', 'paneFaq', 'שאלות ותשובות'] };
+  function selectTab(name) {
+    Object.keys(panes).forEach(function (k) {
+      var on = k === name;
+      $(panes[k][0]).setAttribute('aria-selected', on ? 'true' : 'false');
+      $(panes[k][0]).tabIndex = on ? 0 : -1;
+      $(panes[k][1]).hidden = !on;
+    });
+    $('schedTitle').textContent = panes[name][2];
+  }
+  function openSched(tab) {
     modalFrom = document.activeElement;
+    selectTab(tab === 'faq' ? 'faq' : 'where');
     modal.hidden = false; document.body.classList.add('modal-open');
     $('schedTitle').focus({ preventScroll: true }); modal.scrollTop = 0;
   }
@@ -406,7 +417,10 @@
     modal.hidden = true; document.body.classList.remove('modal-open');
     if (modalFrom && modalFrom.focus) modalFrom.focus({ preventScroll: true });
   }
-  document.querySelectorAll('[data-sched]').forEach(function (b) { b.addEventListener('click', openSched); });
+  $('tabWhere').addEventListener('click', function () { selectTab('where'); modal.scrollTop = 0; });
+  $('tabFaq').addEventListener('click', function () { selectTab('faq'); modal.scrollTop = 0; });
+  document.querySelectorAll('[data-faq]').forEach(function (b) { b.addEventListener('click', function () { openSched('faq'); }); });
+  document.querySelectorAll('[data-sched]').forEach(function (b) { b.addEventListener('click', function () { openSched('where'); }); });
   $('schedClose').addEventListener('click', closeSched);
   $('schedBack').addEventListener('click', closeSched);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeSched(); });

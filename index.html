@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#f2eadc">
 <title>מאיה ויותם מתחתנים</title>
 <link rel="preload" href="fonts/gveret-he.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/bg-intro.jpg?v=19" as="image">
+<link rel="preload" href="img/bg-intro.jpg?v=20" as="image">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body class="is-intro">
 <div class="stage" aria-hidden="true"><div class="bgi"></div></div>
@@ -34,7 +34,7 @@
       </div>
       <div class="intro-bottom">
         <p class="lead">נשמח שתגיעו, ורוצים לעזור לכם להגיע. כמה שאלות קצרות, בערך דקה-שתיים.</p>
-        <div class="actions"><button type="button" class="btn primary light" data-next>בואו נתחיל <span aria-hidden="true">←</span></button><button type="button" class="btn ghost" data-sched>איפה ומתי</button></div>
+        <div class="actions"><button type="button" class="btn primary light" data-next>בואו נתחיל <span aria-hidden="true">←</span></button><button type="button" class="btn ghost" data-sched>איפה ומתי</button><button type="button" class="btn ghost" data-faq>שאלות ותשובות</button></div>
         <p class="small fine">אפשר לחזור לאותו לינק ולעדכן בכל זמן.</p>
         
       </div>
@@ -137,7 +137,7 @@
       </div>
       <dl class="summary" id="summary"></dl>
       <p class="small">שיניתם תוכניות? חוזרים לאותו לינק, מזינים אותו שם וטלפון, והתשובה מתעדכנת.</p>
-      <div class="actions"><button type="button" class="btn ghost" id="editAgain">לעדכן תשובה</button><button type="button" class="btn ghost" data-sched>איפה ומתי</button></div>
+      <div class="actions"><button type="button" class="btn ghost" id="editAgain">לעדכן תשובה</button><button type="button" class="btn ghost" data-sched>איפה ומתי</button><button type="button" class="btn ghost" data-faq>שאלות ותשובות</button></div>
     </section>
 
   </form>
@@ -147,8 +147,13 @@
   <div class="sheet">
     <button type="button" class="close" id="schedClose" aria-label="סגירה">×</button>
     <h2 id="schedTitle" tabindex="-1">איפה ומתי</h2>
+    <div class="tabs" role="tablist" aria-label="פרטים">
+      <button type="button" role="tab" id="tabWhere" aria-controls="paneWhere" aria-selected="true">איפה ומתי</button>
+      <button type="button" role="tab" id="tabFaq" aria-controls="paneFaq" aria-selected="false" tabindex="-1">שאלות ותשובות</button>
+    </div>
+    <div id="paneWhere" role="tabpanel" aria-labelledby="tabWhere">
     <div class="villa">
-      <img src="img/villa.jpg?v=19" alt="הווילה על שפת הים בפוליטיקה, מלמעלה" width="900" height="1600" loading="lazy" decoding="async">
+      <img src="img/villa.jpg?v=20" alt="הווילה על שפת הים בפוליטיקה, מלמעלה" width="900" height="1600" loading="lazy" decoding="async">
       <div class="villa-body">
         <h3>הווילה, על שפת הים</h3>
         <p><b>Evia Palm Beach Villa</b>, פוליטיקה, אוויה. וילה עם גינה שיורדת ישר אל החוף.</p>
@@ -179,7 +184,8 @@
         <li><time>ביום</time><span><b>חוזרים הביתה</b></span></li>
       </ol>
     </div>
-    <h3 class="sec">שאלות ותשובות</h3>
+    </div>
+    <div id="paneFaq" role="tabpanel" aria-labelledby="tabFaq" hidden>
     <div class="faq">
       <details><summary>איך מגיעים לווילה?</summary><p>הווילה בפוליטיקה שבאוויה, כשעה וחצי נסיעה משדה התעופה באתונה. אפשר לשכור רכב, או לסמן בטופס שצריך הסעה. עוד לא סגרנו הסעות, ואנחנו אוספים את הצורך כדי לדעת כמה רכבים צריך.</p></details>
       <details><summary>איפה ישנים?</summary><p>בטופס יש כמה אפשרויות לינה שאספנו סביב הווילה. ההזמנה היא ישירות אצל המקום, לא דרכנו, והבחירה בטופס רק עוזרת לנו לדעת מה מתארגן.</p></details>
@@ -188,10 +194,11 @@
       <details><summary>מי רואה את התשובות?</summary><p>רק מאיה ויותם. אחרי החתונה אנחנו מוחקים אותן.</p></details>
       <details><summary>לא מצאתם תשובה?</summary><p>כתבו לנו בשדה "הערות או שאלות" בסוף הטופס, או שלחו לנו הודעה.</p></details>
     </div>
+    </div>
     <div class="actions"><button type="button" class="btn primary" id="schedBack">סגירה</button></div>
   </div>
 </div>
-<script src="config.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="config.js?v=20"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

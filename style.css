@@ -68,7 +68,9 @@ h1:focus, h2:focus { outline: none; }
 .when i { width: 4px; height: 4px; background: var(--muted); border-radius: 50%; flex: none; opacity: .6; }
 .intro .lead { margin: 0; color: var(--night); }
 .intro .fine { margin: 10px 0 0; color: var(--muted); }
-.intro .btn { padding-inline: 20px; }
+.intro .btn { padding-inline: 18px; }
+.intro .actions .btn.ghost { flex: 1 1 0; padding-inline: 10px; }
+.intro .actions .btn.primary.light { flex: 1 1 100%; }
 .intro-bottom { background: rgba(247, 241, 228, .93); border-radius: 22px; padding: 18px 18px 14px; box-shadow: 0 10px 30px -18px rgba(8, 40, 56, .5); }
 .intro .actions { position: static; background: none; padding: 0; margin-top: 18px; }
 .js .intro .eyebrow, .js .intro .when, .js .intro .lead, .js .intro .actions, .js .intro .fine { opacity: 0; transform: translateY(10px); }
@@ -215,6 +217,9 @@ body.modal-open { overflow: hidden; }
 .mapbtn { display: inline-block; margin-top: 4px; padding: 10px 0; font-weight: 700; color: var(--sun); text-underline-offset: 4px; }
 .sheet h3.sec { margin: 6px 0 4px; }
 
+.tabs { display: flex; gap: 6px; margin: 12px 0 14px; padding: 4px; background: color-mix(in srgb, var(--line) 55%, transparent); border-radius: 999px; }
+.tabs button { flex: 1; border: 0; background: transparent; font: inherit; font-weight: 700; padding: 10px 8px; border-radius: 999px; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--night); color: #f6f1e6; }
 .faq { margin: 0 0 18px; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { cursor: pointer; font-weight: 700; padding: 12px 0; list-style-position: inside; }

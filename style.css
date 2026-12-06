@@ -215,6 +215,12 @@ body.modal-open { overflow: hidden; }
 .mapbtn { display: inline-block; margin-top: 4px; padding: 10px 0; font-weight: 700; color: var(--sun); text-underline-offset: 4px; }
 .sheet h3.sec { margin: 6px 0 4px; }
 
+.faq { margin: 0 0 18px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 700; padding: 12px 0; list-style-position: inside; }
+.faq details[open] summary { color: var(--sun); }
+.faq details p { margin: 0 0 12px; color: var(--muted); }
+
 /* ---- שולחן עבודה ---- */
 @media (min-width: 700px) {
   .intro { min-height: calc(100vh - 28px); }

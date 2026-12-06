@@ -380,7 +380,7 @@
     var pickedRooms = payloadRooms();
     if (pickedRooms.length) rows.push(['חדרים שמעניינים אתכם', pickedRooms.join(', ')]);
     if (state.allergies) rows.push(['אלרגיות', state.allergies]);
-    if (state.notes) rows.push(['הערות', state.notes]);
+    if (state.notes) rows.push(['הערות או שאלות', state.notes]);
     rows.forEach(function (r) { var d = el('div'); d.appendChild(el('dt', {}, r[0])); d.appendChild(el('dd', {}, r[1])); dl.appendChild(d); });
   }
 

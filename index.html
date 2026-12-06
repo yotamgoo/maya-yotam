@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#f2eadc">
 <title>מאיה ויותם מתחתנים</title>
 <link rel="preload" href="fonts/gveret-he.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/bg-intro.jpg?v=16" as="image">
+<link rel="preload" href="img/bg-intro.jpg?v=19" as="image">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body class="is-intro">
 <div class="stage" aria-hidden="true"><div class="bgi"></div></div>
@@ -119,11 +119,11 @@
     </section>
 
     <section class="step" data-step="6" hidden>
-      <h2 tabindex="-1">משהו שחשוב שנדע?</h2>
+      <h2 tabindex="-1">משהו שחשוב שנדע, או שאלה?</h2>
       <label class="field"><span>אלרגיות או הגבלות באוכל <em>(לא חובה)</em></span>
         <textarea id="allergies" rows="2" maxlength="400" placeholder="למשל: אלרגיה לבוטנים, צמחוני"></textarea></label>
-      <label class="field"><span>הערות <em>(לא חובה)</em></span>
-        <textarea id="notes" rows="3" maxlength="600" placeholder="כל דבר אחר"></textarea></label>
+      <label class="field"><span>הערות או שאלות <em>(לא חובה)</em></span>
+        <textarea id="notes" rows="3" maxlength="600" placeholder="יש לכם שאלה? משהו שכדאי שנדע? כתבו כאן"></textarea></label>
       <p class="small" id="keepHint" hidden>יש לנו אלרגיות והערות שמורות מהמילוי הקודם. אם תשאירו את השדות ריקים הן יישארו כמו שהן, ואם תכתבו משהו חדש הוא יחליף אותן.</p>
       <small class="err" id="err-submit"></small>
       <div class="actions"><button type="button" class="btn ghost" data-back>חזרה</button><button type="submit" class="btn primary" id="submitBtn">סיימתי</button></div>
@@ -148,7 +148,7 @@
     <button type="button" class="close" id="schedClose" aria-label="סגירה">×</button>
     <h2 id="schedTitle" tabindex="-1">איפה ומתי</h2>
     <div class="villa">
-      <img src="img/villa.jpg?v=16" alt="הווילה על שפת הים בפוליטיקה, מלמעלה" width="900" height="1600" loading="lazy" decoding="async">
+      <img src="img/villa.jpg?v=19" alt="הווילה על שפת הים בפוליטיקה, מלמעלה" width="900" height="1600" loading="lazy" decoding="async">
       <div class="villa-body">
         <h3>הווילה, על שפת הים</h3>
         <p><b>Evia Palm Beach Villa</b>, פוליטיקה, אוויה. וילה עם גינה שיורדת ישר אל החוף.</p>
@@ -179,10 +179,19 @@
         <li><time>ביום</time><span><b>חוזרים הביתה</b></span></li>
       </ol>
     </div>
+    <h3 class="sec">שאלות ותשובות</h3>
+    <div class="faq">
+      <details><summary>איך מגיעים לווילה?</summary><p>הווילה בפוליטיקה שבאוויה, כשעה וחצי נסיעה משדה התעופה באתונה. אפשר לשכור רכב, או לסמן בטופס שצריך הסעה. עוד לא סגרנו הסעות, ואנחנו אוספים את הצורך כדי לדעת כמה רכבים צריך.</p></details>
+      <details><summary>איפה ישנים?</summary><p>בטופס יש כמה אפשרויות לינה שאספנו סביב הווילה. ההזמנה היא ישירות אצל המקום, לא דרכנו, והבחירה בטופס רק עוזרת לנו לדעת מה מתארגן.</p></details>
+      <details><summary>אפשר לבוא רק לחלק מהסופ"ש?</summary><p>בטח. הלוז הוא מומלץ, וכל אחד חופשי לבוא ולחזור מתי שנוח לו.</p></details>
+      <details><summary>איך מעדכנים תשובה?</summary><p>חוזרים לאותו לינק ומזינים את אותו שם וטלפון. התשובה הקודמת נטענת, ואפשר לשנות.</p></details>
+      <details><summary>מי רואה את התשובות?</summary><p>רק מאיה ויותם. אחרי החתונה אנחנו מוחקים אותן.</p></details>
+      <details><summary>לא מצאתם תשובה?</summary><p>כתבו לנו בשדה "הערות או שאלות" בסוף הטופס, או שלחו לנו הודעה.</p></details>
+    </div>
     <div class="actions"><button type="button" class="btn primary" id="schedBack">סגירה</button></div>
   </div>
 </div>
-<script src="config.js?v=16"></script>
-<script src="app.js?v=16"></script>
+<script src="config.js?v=19"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

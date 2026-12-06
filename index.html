@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/gveret-he.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/bg-intro.jpg" as="image">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="is-intro">
 <div class="stage" aria-hidden="true"><div class="bgi"></div></div>
@@ -33,9 +33,10 @@
         <p class="when"><span>יום שישי</span><i aria-hidden="true"></i><span>18.6.2027</span><i aria-hidden="true"></i><span>אוויה, יוון</span></p>
       </div>
       <div class="intro-bottom">
-        <p class="lead">נשמח שתגיעו, ורוצים לעזור לכם להגיע ולישון טוב. כמה שאלות קצרות, בערך דקה-שתיים.</p>
+        <p class="lead">נשמח שתגיעו, ורוצים לעזור לכם להגיע. כמה שאלות קצרות, בערך דקה-שתיים.</p>
         <div class="actions"><button type="button" class="btn primary light" data-next>בואו נתחיל <span aria-hidden="true">←</span></button></div>
         <p class="small fine">אפשר לחזור לאותו לינק ולעדכן בכל זמן.</p>
+        <button type="button" class="linkbtn" data-sched>לוז מומלץ לסופ"ש ←</button>
       </div>
     </section>
 
@@ -46,13 +47,13 @@
         <small class="err" id="err-name"></small></label>
       <label class="field"><span>טלפון</span>
         <input type="tel" id="phone" inputmode="tel" maxlength="24" autocomplete="tel" dir="ltr" placeholder="050-0000000" required>
-        <small class="hint">כדי שנדע שזה אתם אם תחזרו לעדכן. ביקשנו רק את זה.</small>
+        <small class="hint">כדי שנדע שזה אתם אם תחזרו לעדכן.</small>
         <small class="err" id="err-phone"></small></label>
       <div class="actions"><button type="button" class="btn ghost" data-back>חזרה</button><button type="button" class="btn primary" data-next id="detailsNext">המשך <span aria-hidden="true">←</span></button></div>
     </section>
 
     <section class="step" data-step="2" hidden>
-      <h2 tabindex="-1">מי מגיע?</h2>
+      <h2 tabindex="-1">באיזה הרכב מגיעים?</h2>
       <div class="stepper-row"><span id="lbl-adults">מבוגרים</span>
         <div class="stepper" role="group" aria-labelledby="lbl-adults">
           <button type="button" class="btn round" data-dec="adults" aria-label="פחות מבוגרים">−</button>
@@ -66,8 +67,8 @@
       <label class="field" id="kidsAgesField" hidden><span>גילאי הילדים <em>(לא חובה)</em></span>
         <input type="text" id="kidsAges" maxlength="60" placeholder="למשל: 3 ו-7">
       </label>
-      <label class="field"><span>שמות המלווים <em>(לא חובה)</em></span>
-        <input type="text" id="companions" maxlength="200" placeholder="מי מגיע איתכם">
+      <label class="field"><span>מי מגיע איתכם? <em>(לא חובה)</em></span>
+        <input type="text" id="companions" maxlength="200" placeholder="למשל: בן/בת זוג, ההורים, חברים">
       </label>
       <div class="actions"><button type="button" class="btn ghost" data-back>חזרה</button><button type="button" class="btn primary" data-next>המשך <span aria-hidden="true">←</span></button></div>
     </section>
@@ -110,7 +111,7 @@
 
     <section class="step" data-step="5" hidden>
       <h2 tabindex="-1">איפה ישנים?</h2>
-      <p class="info">ההזמנה היא ישירות אצל המקום, לא דרכנו. הבחירה כאן רק עוזרת לנו לדעת כמה יחידות צריך.</p>
+      <p class="info">הבחירה כאן היא רק אופציות שאספנו לכם סביב הווילה :)</p>
       <div class="cards" id="lodgingCards" role="radiogroup" aria-label="לינה"></div>
       <small class="err" id="err-lodging"></small>
       <p class="warn" id="lodgingWarn" role="status" hidden></p>
@@ -136,11 +137,38 @@
       </div>
       <dl class="summary" id="summary"></dl>
       <p class="small">שיניתם תוכניות? חוזרים לאותו לינק, מזינים אותו שם וטלפון, והתשובה מתעדכנת.</p>
-      <div class="actions"><button type="button" class="btn ghost" id="editAgain">לעדכן תשובה</button></div>
+      <div class="actions"><button type="button" class="btn ghost" id="editAgain">לעדכן תשובה</button><button type="button" class="btn ghost" data-sched>לוז הסופ"ש</button></div>
+    </section>
+
+    <section class="step sched" data-step="8" hidden>
+      <h2 tabindex="-1">לוז מומלץ לסופ"ש</h2>
+      <p class="info">זה לוז מומלץ. כל אחד מרגיש חופשי לבוא ולחזור מתי שנוח לו.</p>
+      <div class="day">
+        <h3>שישי 18.6 <span>יום החתונה</span></h3>
+        <ol class="times">
+          <li><time>18:55</time><span><b>מתכנסים</b>נשנושים ויין בווילה</span></li>
+          <li><time>19:55</time><span><b>טקס וחופה</b>חופת שקיעה, אחרי שעה של שתייה ושיחות</span></li>
+          <li><time>אחרי הטקס</time><span><b>ארוחת ערב בטברנה</b>הפרטים יגיעו בהמשך</span></li>
+        </ol>
+        <p class="small">השמש שוקעת בסביבות 20:53, לפי חישוב לפוליטיקה ב-18.6.2027. השעות מעוגלות.</p>
+      </div>
+      <div class="day">
+        <h3>שבת 19.6</h3>
+        <ol class="times">
+          <li><time>בבוקר</time><span><b>בראנץ' על האש בווילה</b>בילוי ליד הבריכה והחוף</span></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>ראשון 20.6</h3>
+        <ol class="times">
+          <li><time>ביום</time><span><b>חוזרים הביתה</b></span></li>
+        </ol>
+      </div>
+      <div class="actions"><button type="button" class="btn primary" id="schedBack">חזרה</button></div>
     </section>
   </form>
 </main>
-<script src="config.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="config.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

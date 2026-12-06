@@ -179,6 +179,20 @@ input[type=checkbox]:checked { background: var(--sun) url("data:image/svg+xml;ut
 .confetti i { position: absolute; top: -12px; left: var(--x); width: var(--s); height: calc(var(--s) * 1.6); background: var(--c); border-radius: 0 100% 0 100%; opacity: 0; animation: fall var(--d) var(--delay) cubic-bezier(.3, .6, .4, 1) forwards; }
 @keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(105vh) translateX(var(--dx)) rotate(var(--r)); } }
 
+/* ---- לוז הסופ"ש ---- */
+.linkbtn { background: none; border: 0; padding: 10px 0; margin-top: 4px; font: inherit; font-weight: 700; color: var(--night); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.linkbtn:hover { color: var(--sun); }
+.sched .day { margin: 0 0 20px; }
+.sched h3 { font-family: var(--serif); font-weight: 800; font-size: 1.25rem; margin: 0 0 6px; }
+.sched h3 span { font-family: var(--sans); font-weight: 600; font-size: .9rem; color: var(--sun); margin-inline-start: 8px; }
+.times { list-style: none; margin: 0; padding: 0; border-inline-start: 2px solid var(--line); }
+.times li { display: grid; grid-template-columns: 5.2em 1fr; gap: 12px; padding: 8px 14px 8px 0; position: relative; }
+.times li::before { content: ""; position: absolute; inset-inline-start: -6px; top: 1.05rem; width: 10px; height: 10px; border-radius: 50%; background: var(--sun); }
+.times time { font-family: var(--serif); font-weight: 800; font-variant-numeric: tabular-nums; }
+.times span b { display: block; }
+.times span { color: var(--muted); font-size: .95rem; }
+.times span b { color: var(--ink); font-size: 1rem; }
+
 /* ---- שולחן עבודה ---- */
 @media (min-width: 700px) {
   .intro { min-height: calc(100vh - 28px); }

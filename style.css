@@ -30,7 +30,7 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opa
 
 /* ---- רקע: נייר חול חלק, ובפתיחה תמונה אפויה עם ענף זית וכתם צבע ---- */
 .stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--paper); }
-.bgi { position: absolute; inset: 0; background: url(img/bg-intro.jpg) center top / cover; opacity: 0; transition: opacity .5s var(--ease); }
+.bgi { position: absolute; inset: 0; background: url(img/bg-intro.jpg?v=13) center top / cover; opacity: 0; transition: opacity .5s var(--ease); }
 body.is-intro .bgi { opacity: 1; }
 
 /* ---- סרגל עליון והתקדמות ---- */

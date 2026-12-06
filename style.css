@@ -180,11 +180,9 @@ input[type=checkbox]:checked { background: var(--sun) url("data:image/svg+xml;ut
 @keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(105vh) translateX(var(--dx)) rotate(var(--r)); } }
 
 /* ---- לוז הסופ"ש ---- */
-.linkbtn { background: none; border: 0; padding: 10px 0; margin-top: 4px; font: inherit; font-weight: 700; color: var(--night); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
-.linkbtn:hover { color: var(--sun); }
-.sched .day { margin: 0 0 20px; }
-.sched h3 { font-family: var(--serif); font-weight: 800; font-size: 1.25rem; margin: 0 0 6px; }
-.sched h3 span { font-family: var(--sans); font-weight: 600; font-size: .9rem; color: var(--sun); margin-inline-start: 8px; }
+.sheet .day { margin: 0 0 20px; }
+.sheet h3 { font-family: var(--serif); font-weight: 800; font-size: 1.25rem; margin: 0 0 6px; }
+.sheet h3 span { font-family: var(--sans); font-weight: 600; font-size: .9rem; color: var(--sun); margin-inline-start: 8px; }
 .times { list-style: none; margin: 0; padding: 0; border-inline-start: 2px solid var(--line); }
 .times li { display: grid; grid-template-columns: 5.2em 1fr; gap: 12px; padding: 8px 14px 8px 0; position: relative; }
 .times li::before { content: ""; position: absolute; inset-inline-start: -6px; top: 1.05rem; width: 10px; height: 10px; border-radius: 50%; background: var(--sun); }
@@ -192,6 +190,20 @@ input[type=checkbox]:checked { background: var(--sun) url("data:image/svg+xml;ut
 .times span b { display: block; }
 .times span { color: var(--muted); font-size: .95rem; }
 .times span b { color: var(--ink); font-size: 1rem; }
+
+/* ---- חלון הלוז (נפרד מהטופס) ---- */
+.top-r { display: flex; align-items: center; gap: 14px; }
+.toplink { background: none; border: 0; padding: 6px 0; font: inherit; font-size: .9rem; font-weight: 700; color: var(--night); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.toplink:hover { color: var(--sun); }
+.intro .actions { flex-wrap: wrap; gap: 10px; }
+.modal { position: fixed; inset: 0; z-index: 60; background: rgba(40, 28, 22, .45); display: flex; align-items: flex-end; justify-content: center; overflow-y: auto; }
+.sheet { position: relative; width: 100%; max-width: 520px; max-height: 92svh; overflow-y: auto; background: var(--paper); border-radius: 24px 24px 0 0; padding: 28px 22px max(24px, env(safe-area-inset-bottom)); animation: sheet .3s var(--ease) both; }
+@keyframes sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.close { position: absolute; top: 10px; inset-inline-end: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; font-size: 1.8rem; line-height: 1; color: var(--ink); cursor: pointer; }
+.close:hover { background: var(--card); }
+body.modal-open { overflow: hidden; }
+.sheet h2 { font-family: var(--serif); font-weight: 800; margin-top: .3rem; }
+@media (min-width: 700px) { .modal { align-items: center; } .sheet { border-radius: 24px; } }
 
 /* ---- שולחן עבודה ---- */
 @media (min-width: 700px) {
@@ -201,6 +213,7 @@ input[type=checkbox]:checked { background: var(--sun) url("data:image/svg+xml;ut
 
 /* ---- תנועה מופחתת ---- */
 @media (prefers-reduced-motion: reduce) {
+  .sheet { animation: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js h1 .w, .js h2 .w, .js .intro .eyebrow, .js .intro .when, .js .intro .lead, .js .intro .actions, .js .intro .fine { opacity: 1 !important; transform: none !important; }
   .check circle, .check path { stroke-dashoffset: 0; }

@@ -90,10 +90,8 @@
     document.body.classList.toggle('is-intro', n === 0);
     steps.forEach(function (s, i) { s.hidden = i !== n; s.classList.remove('in'); });
     var inApp = n >= 1 && n <= 6;
-    ticks.hidden = n === 8;
     $('topbar').hidden = n === 0;
     $('stepCount').textContent = inApp ? n + ' מתוך 6' : '';
-    if (n !== 8) ticks.hidden = false;
     Array.prototype.forEach.call(ticks.children, function (b, i) { b.className = (inApp || n === 7) && i < (n === 7 ? 6 : n) ? 'on' + (i === n - 1 ? ' now' : '') : ''; });
     window.scrollTo(0, 0);
     var h = steps[n].querySelector('h1,h2');
@@ -397,12 +395,22 @@
   });
   document.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { show(current - 1); }); });
   $('editAgain').addEventListener('click', function () { show(2); });
-  // לוז הסופ"ש: מסך מידע, חוזרים למסך שממנו הגיעו
-  var schedFrom = 0;
-  document.querySelectorAll('[data-sched]').forEach(function (b) {
-    b.addEventListener('click', function () { schedFrom = current; show(8); });
-  });
-  $('schedBack').addEventListener('click', function () { show(schedFrom); });
+  // לוז הסופ"ש: חלון נפרד מעל הטופס (נפתח מהפתיחה, מהסרגל העליון ומהסיום), נסגר ב-Esc, בכפתור או בלחיצה על הרקע
+  var modal = $('schedModal'), modalFrom = null;
+  function openSched() {
+    modalFrom = document.activeElement;
+    modal.hidden = false; document.body.classList.add('modal-open');
+    $('schedTitle').focus({ preventScroll: true }); modal.scrollTop = 0;
+  }
+  function closeSched() {
+    modal.hidden = true; document.body.classList.remove('modal-open');
+    if (modalFrom && modalFrom.focus) modalFrom.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-sched]').forEach(function (b) { b.addEventListener('click', openSched); });
+  $('schedClose').addEventListener('click', closeSched);
+  $('schedBack').addEventListener('click', closeSched);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeSched(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeSched(); });
   $('form').addEventListener('submit', function (e) { e.preventDefault(); if (current === 6) submit(); });
   $('form').addEventListener('keydown', function (e) {
     // Enter בתוך שדה לא שולח ולא מדלג על מסך
